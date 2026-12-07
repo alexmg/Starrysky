@@ -1,0 +1,21 @@
+# Auto-detect text files and normalize them to LF in the repo and working tree
+* text=auto eol=lf
+
+# Force CRLF for Windows-specific scripts (required for cmd.exe / batch execution)
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# Explicitly force LF for Unix/Linux scripts (prevents #!/bin/bash\r errors)
+*.sh text eol=lf
+*.bash text eol=lf
+
+# Prevent Git from altering or diffing binary files
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.zip binary
+*.woff2 binary
