@@ -7,6 +7,9 @@ namespace Starrysky.UnitTests;
 public static class Fakes
 {
     public static Repository CreateRepository(string name = "cool-lib", string owner = "dudes") =>
+        CreateRepository(name, owner, $"{name} is a cool repo");
+
+    public static Repository CreateRepository(string name, string owner, string? description) =>
         new SimpleJsonSerializer()
             .Deserialize<Repository>(
                 //language=JSON
@@ -14,7 +17,7 @@ public static class Fakes
                   {
                     "id": 123,
                     "name": "{{name}}",
-                    "description": "{{name}} is a cool repo",
+                    "description": {{(description is null ? "null" : $"\"{description}\"")}},
                     "html_url": "https://github.com/{{owner}}/{{name}}",
                     "owner": {
                       "login": "{{owner}}"

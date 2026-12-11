@@ -10,6 +10,8 @@ internal sealed class PostBuilder : IPostBuilder
 {
     private readonly StarryskyCommand.Settings _settings;
 
+    internal const string MissingDescriptionFallback = "No description, website, or topics provided.";
+
     public PostBuilder(StarryskyCommand.Settings settings) => _settings = settings;
 
     public Post Build(Repository repository)
@@ -33,7 +35,9 @@ internal sealed class PostBuilder : IPostBuilder
         var external = new EmbeddedExternal(
             repository.HtmlUrl,
             $"GitHub - {repository.GetName()}",
-            repository.Description);
+            string.IsNullOrEmpty(repository.Description)
+                ? MissingDescriptionFallback
+                : repository.Description);
         builder.WithEmbed(external);
 
         return builder.ToPost();
