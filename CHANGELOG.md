@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.7](https://github.com/alexmg/Starrysky/compare/v1.0.6...v1.0.7) (2026-12-11)
+
+
+### 🐛 Bug Fixes
+
+* handle missing repo description in PostBuilder ([#13](https://github.com/alexmg/Starrysky/issues/13)) ([b503f6c](https://github.com/alexmg/Starrysky/commit/b503f6c83740e7f569f366ed84b4a6a2aa875fd0))
+
 ## [1.0.6](https://github.com/alexmg/Starrysky/compare/v1.0.5...v1.0.6) (2026-11-02)
 
 
