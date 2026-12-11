@@ -38,6 +38,22 @@ public class PostBuilderTests
         AssertBuild(repository, text, facetUris, false);
     }
 
+    [Theory]
+    [InlineData(null)]
+    [InlineData("")]
+    public void Build_WithoutDescription_UsesFallbackDescription(string? description)
+    {
+        var repository = Fakes.CreateRepository("cool-lib", "dudes", description);
+        var options = Options.Create(new StarryskyOptions());
+        var settings = new StarryskyCommand.Settings(options);
+        var builder = new PostBuilder(settings);
+
+        var post = builder.Build(repository);
+
+        var embed = (EmbeddedExternal)post.EmbeddedRecord!;
+        embed.External.Description.ShouldBe(PostBuilder.MissingDescriptionFallback);
+    }
+
     private static void AssertBuild(Repository repository, string text, Uri[] facetUris, bool footer)
     {
         var options = Options.Create(new StarryskyOptions());
