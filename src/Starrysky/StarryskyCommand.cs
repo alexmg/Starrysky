@@ -1,4 +1,5 @@
 using System.ComponentModel;
+using System.Globalization;
 using Dumpify;
 using JetBrains.Annotations;
 using Microsoft.Extensions.Options;
@@ -131,7 +132,7 @@ internal sealed class StarryskyCommand : AsyncCommand<StarryskyCommand.Settings>
             AnsiConsole.MarkupLine($"Found [green]{repositories.Count}[/] total starred repositories in GitHub");
 
             var postedIds = await _postHistory.GetPostedIds();
-            var availableRepositories = repositories.Where(x => !postedIds.Contains(x.Id)).ToList();
+            var availableRepositories = repositories.Where(x => !postedIds.Contains(x.Repo.Id)).ToList();
 
             if (availableRepositories.Count == 0)
             {
@@ -141,8 +142,10 @@ internal sealed class StarryskyCommand : AsyncCommand<StarryskyCommand.Settings>
 
             AnsiConsole.MarkupLine($"There are [green]{availableRepositories.Count}[/] starred repositories that have not been posted");
 
-            var repository = availableRepositories[Random.Shared.Next(0, availableRepositories.Count - 1)];
-            AnsiConsole.MarkupLine($"Selected random repository [green]{repository.GetName()}[/] to post");
+            var selected = RepositorySelector.Select(availableRepositories);
+            var repository = selected.Repo;
+            var starredDate = selected.StarredAt.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+            AnsiConsole.MarkupLine($"Selected random repository [green]{repository.GetName()}[/] (starred {starredDate}) to post");
 
             AnsiConsole.WriteLine("Building the Bluesky post with the repository details");
             var record = _postBuilder.Build(repository);

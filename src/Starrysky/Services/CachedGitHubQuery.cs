@@ -23,7 +23,7 @@ internal sealed class CachedGitHubQuery : IGitHubQuery
         _gitRepository = gitRepository;
     }
 
-    public async Task<IReadOnlyList<Repository>> GetRepositories(CancellationToken cancellationToken)
+    public async Task<IReadOnlyList<RepositoryStar>> GetRepositories(CancellationToken cancellationToken)
     {
         if (!_settings.Caching)
         {
@@ -36,14 +36,16 @@ internal sealed class CachedGitHubQuery : IGitHubQuery
         if (_fileSystem.File.Exists(cacheFilePath))
         {
             var json = await _fileSystem.File.ReadAllTextAsync(cacheFilePath, cancellationToken);
-            return serializer.Deserialize<List<Repository>>(json);
+            var cached = serializer.Deserialize<List<RepositoryStar>>(json);
+            if (cached.All(x => x.Repo is not null))
+            {
+                return cached;
+            }
         }
-        else
-        {
-            var repositories = await _query.GetRepositories(cancellationToken);
-            var json = serializer.Serialize(repositories);
-            await _fileSystem.File.WriteAllTextAsync(cacheFilePath, json, cancellationToken);
-            return repositories;
-        }
+
+        var repositories = await _query.GetRepositories(cancellationToken);
+        var serialized = serializer.Serialize(repositories);
+        await _fileSystem.File.WriteAllTextAsync(cacheFilePath, serialized, cancellationToken);
+        return repositories;
     }
 }

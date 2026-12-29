@@ -4,5 +4,5 @@ namespace Starrysky.Services;
 
 internal interface IGitHubQuery
 {
-    Task<IReadOnlyList<Repository>> GetRepositories(CancellationToken cancellationToken);
+    Task<IReadOnlyList<RepositoryStar>> GetRepositories(CancellationToken cancellationToken);
 }

@@ -28,9 +28,9 @@ public class CachedGitHubQueryTests
     {
         // Arrange
         var path = Path.Combine(Environment.CurrentDirectory, Constants.RepositoryCacheFileName);
-        var repository = Fakes.CreateRepository();
+        var repositoryStar = Fakes.CreateRepositoryStar();
         var serializer = new SimpleJsonSerializer();
-        var json = serializer.Serialize(new[] { repository });
+        var json = serializer.Serialize(new[] { repositoryStar });
         var cacheFile = Substitute.For<IFile>();
         cacheFile.Exists(path).Returns(true);
         cacheFile.ReadAllTextAsync(path, Arg.Any<CancellationToken>()).Returns(Task.FromResult(json));
@@ -42,7 +42,33 @@ public class CachedGitHubQueryTests
 
         // Assert
         repos.Count.ShouldBe(1);
-        repos[0].ShouldBeEquivalentTo(repository);
+        repos[0].ShouldBeEquivalentTo(repositoryStar);
+    }
+
+    [Fact]
+    public async Task GetRepositories_Caching_RefetchesWhenCacheLacksRepoWrapper()
+    {
+        // Arrange
+        var path = Path.Combine(Environment.CurrentDirectory, Constants.RepositoryCacheFileName);
+        var legacyRepository = Fakes.CreateRepository();
+        var serializer = new SimpleJsonSerializer();
+        var legacyJson = serializer.Serialize(new[] { legacyRepository });
+        string? writtenJson = null;
+        var cacheFile = Substitute.For<IFile>();
+        cacheFile.Exists(path).Returns(true);
+        cacheFile.ReadAllTextAsync(path, Arg.Any<CancellationToken>()).Returns(Task.FromResult(legacyJson));
+        cacheFile.When(x => x.WriteAllTextAsync(path, Arg.Any<string?>(), Arg.Any<CancellationToken>()))
+            .Do(x => writtenJson = x.ArgAt<string?>(1));
+
+        var query = BuildQuery(cacheFile);
+
+        // Act
+        var repos = await query.GetRepositories(CancellationToken.None);
+
+        // Assert
+        repos.Count.ShouldBe(1);
+        repos[0].Repo.ShouldNotBeNull();
+        writtenJson.ShouldNotBeNull();
     }
 
     [Fact]
@@ -70,8 +96,8 @@ public class CachedGitHubQueryTests
     {
         var caching = file is not null;
         var client = Substitute.For<IGitHubClient>();
-        IReadOnlyList<Repository> expected = [Fakes.CreateRepository()];
-        client.Activity.Starring.GetAllForCurrent(Arg.Any<ApiOptions>()).Returns(Task.FromResult(expected));
+        IReadOnlyList<RepositoryStar> expected = [Fakes.CreateRepositoryStar()];
+        client.Activity.Starring.GetAllForCurrentWithTimestamps(Arg.Any<ApiOptions>()).Returns(Task.FromResult(expected));
 
         var factory = Substitute.For<IGitHubClientFactory>();
         factory.GetClient().Returns(client);

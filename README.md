@@ -7,7 +7,7 @@
 [![Release Please](https://github.com/alexmg/Starrysky/actions/workflows/release-please.yml/badge.svg?branch=main)](https://github.com/alexmg/Starrysky/actions/workflows/release-please.yml)
 [![Open in VS Code](https://img.shields.io/badge/Open%20in%20VS%20Code-blue?logo=visualstudiocode)](https://open.vscode.dev/alexmg/Starrysky)
 
-Starrysky is a .NET tool that posts a random GitHub star to Bluesky. It helps you share interesting repositories you have starred on GitHub with your Bluesky followers.
+Starrysky is a .NET tool that posts a random GitHub star to Bluesky. It helps you share interesting repositories you have starred on GitHub with your Bluesky followers, weighting newer stars higher than older ones using exponential decay (180-day half-life).
 
 ## Installation
 
