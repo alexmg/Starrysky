@@ -132,7 +132,7 @@ User permissions:
 
 - Read access to starring
 
-These are permissions are required to query the GitHub API for your starred repositories and to commit the `history.json` file containing a list of repositories that have been posted to Bluesky.
+These are permissions are required to query the GitHub API for your starred repositories and to commit the `history.jsonl` file containing a list of repositories that have been posted to Bluesky.
 
 You can generate a Bluesky [App Password](https://bsky.app/settings/app-passwords) for the `BLUESKY_PASSWORD` secret.
 

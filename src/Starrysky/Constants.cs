@@ -5,7 +5,9 @@ namespace Starrysky;
 [ExcludeFromCodeCoverage]
 internal static class Constants
 {
-    internal const string HistoryFileName = "history.json";
+    internal const string HistoryFileName = "history.jsonl";
+
+    internal const string LegacyHistoryFileName = "history.json";
 
     internal const string RepositoryCacheFileName = "repos.json";
 
