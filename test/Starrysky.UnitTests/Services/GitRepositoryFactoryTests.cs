@@ -15,6 +15,7 @@ public class GitRepositoryFactoryTests
         var repository = factory.GetRepository(repositoryRoot);
 
         // Assert
-        repository.Info.Path.ShouldStartWith(repositoryRoot);
+        Path.TrimEndingDirectorySeparator(repository.Info.WorkingDirectory)
+            .ShouldBe(Path.TrimEndingDirectorySeparator(repositoryRoot));
     }
 }
