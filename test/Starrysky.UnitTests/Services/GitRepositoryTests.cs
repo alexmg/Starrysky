@@ -43,12 +43,45 @@ public class GitRepositoryTests
         var signature = new Signature("foo", "foo@email.com", DateTimeOffset.UtcNow);
         config.BuildSignature(Arg.Any<DateTimeOffset>()).Returns(signature);
         gitRepo.Config.Returns(config);
+        var index = Substitute.For<LibGit2Sharp.Index>();
+        gitRepo.Index.Returns(index);
 
         // Act
         gitRepository.Commit(repository);
 
         // Assert
-        gitRepo.Received().Index.Add(Constants.HistoryFileName);
+        index.Received().Add(Constants.HistoryFileName);
+        index.DidNotReceive().Remove(Arg.Any<string>());
+        var message = $"Posted starred GitHub repository '{repository.GetName()}' to Bluesky";
+        gitRepo.Received().Commit(message, signature, signature, Arg.Any<CommitOptions>());
+    }
+
+    [Fact]
+    public void Commit_WithDeletedLegacyHistory_RemovesLegacyFileFromIndex()
+    {
+        // Arrange
+        var repoFactory = Substitute.For<IGitRepositoryFactory>();
+        var gitRepo = Substitute.For<IRepository>();
+        var clientFactory = Substitute.For<IGitHubClientFactory>();
+        var options = Options.Create(new StarryskyOptions());
+        var settings = new StarryskyCommand.Settings(options);
+        var gitRepository = new GitRepository(repoFactory, clientFactory, settings);
+        repoFactory.GetRepository(gitRepository.GetRepositoryRoot()).Returns(gitRepo);
+        var repository = Fakes.CreateRepository();
+        var config = Substitute.For<Configuration>();
+        var signature = new Signature("foo", "foo@email.com", DateTimeOffset.UtcNow);
+        config.BuildSignature(Arg.Any<DateTimeOffset>()).Returns(signature);
+        gitRepo.Config.Returns(config);
+        var index = Substitute.For<LibGit2Sharp.Index>();
+        index[Constants.LegacyHistoryFileName].Returns(new IndexEntry());
+        gitRepo.Index.Returns(index);
+
+        // Act
+        gitRepository.Commit(repository);
+
+        // Assert
+        index.Received().Add(Constants.HistoryFileName);
+        index.Received().Remove(Constants.LegacyHistoryFileName);
         var message = $"Posted starred GitHub repository '{repository.GetName()}' to Bluesky";
         gitRepo.Received().Commit(message, signature, signature, Arg.Any<CommitOptions>());
     }

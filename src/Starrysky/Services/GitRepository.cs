@@ -47,6 +47,12 @@ internal sealed class GitRepository : IGitRepository
 
         gitRepo.Index.Add(Constants.HistoryFileName);
 
+        if (!File.Exists(Path.Combine(_repositoryRoot, Constants.LegacyHistoryFileName))
+            && gitRepo.Index[Constants.LegacyHistoryFileName] is not null)
+        {
+            gitRepo.Index.Remove(Constants.LegacyHistoryFileName);
+        }
+
         var message = $"Posted starred GitHub repository '{repository.GetName()}' to Bluesky";
         gitRepo.Commit(message, signature, signature);
     }
