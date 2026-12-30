@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.1.0](https://github.com/alexmg/Starrysky/compare/v1.0.7...v1.1.0) (2026-12-30)
+
+
+### 🚀 Features
+
+* store post history in JSONL format with migration ([#17](https://github.com/alexmg/Starrysky/issues/17)) ([c00158d](https://github.com/alexmg/Starrysky/commit/c00158d05b958230ddd7884478704445ce680ab9))
+* weight newer stars higher when selecting a repository ([#15](https://github.com/alexmg/Starrysky/issues/15)) ([62fdd22](https://github.com/alexmg/Starrysky/commit/62fdd2270f10079a9b506a214e386b20a57d58fe))
+
+
+### 🧪 Tests
+
+* assert working directory in GitRepositoryFactoryTests ([#18](https://github.com/alexmg/Starrysky/issues/18)) ([76c889a](https://github.com/alexmg/Starrysky/commit/76c889a18ea1b86dbdf779704e4dcba57b05b26b))
+
 ## [1.0.7](https://github.com/alexmg/Starrysky/compare/v1.0.6...v1.0.7) (2026-12-11)
 
 
