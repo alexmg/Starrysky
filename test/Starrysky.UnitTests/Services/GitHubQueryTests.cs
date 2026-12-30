@@ -10,8 +10,8 @@ public class GitHubQueryTests
     {
         // Arrange
         var client = Substitute.For<IGitHubClient>();
-        IReadOnlyList<Repository> expected = [Fakes.CreateRepository()];
-        client.Activity.Starring.GetAllForCurrent(Arg.Any<ApiOptions>())
+        IReadOnlyList<RepositoryStar> expected = [Fakes.CreateRepositoryStar()];
+        client.Activity.Starring.GetAllForCurrentWithTimestamps(Arg.Any<ApiOptions>())
             .Returns(Task.FromResult(expected));
 
         var factory = Substitute.For<IGitHubClientFactory>();

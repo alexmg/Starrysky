@@ -104,7 +104,7 @@ public class StarryskyCommandTests
         var command = new StarryskyCommand(gitHubQuery, postHistory, postBuilder, blueskyPoster, gitRepository);
         var commandContext = new CommandContext([], Substitute.For<IRemainingArguments>(), "__default_command", null);
 
-        IReadOnlyList<Repository> repositories = [Fakes.CreateRepository()];
+        IReadOnlyList<RepositoryStar> repositories = [Fakes.CreateRepositoryStar()];
         gitHubQuery.GetRepositories(Arg.Any<CancellationToken>()).Returns(Task.FromResult(repositories));
 
         postHistory.GetPostedIds().Returns(Task.FromResult(new HashSet<long>()));

@@ -62,7 +62,7 @@ public class PostBuilderTests
 
         var post = builder.Build(repository);
 
-        post.Text.ShouldBe(text);
+        post.Text.ShouldBe(text.ReplaceLineEndings());
         var embed = (EmbeddedExternal)post.EmbeddedRecord!;
         embed.External.Title.ShouldBe($"GitHub - {repository.GetName()}");
         embed.External.Uri.ShouldBe(repository.HtmlUrl);
